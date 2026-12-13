@@ -72,8 +72,11 @@ a:focus-visible, button:focus-visible, canvas:focus-visible { outline: 3px solid
 .title span { display: block; font-weight: 600; font-size: .5em; line-height: 1.1; margin-top: .12em; padding-left: .08em; }
 .lede { font-size: 1.25rem; line-height: 1.55; color: var(--text); max-width: 30ch; margin: 28px 0 32px; }
 .stores { display: flex; flex-wrap: wrap; gap: 12px; }
-.store { display: inline-flex; flex-direction: column; justify-content: center; min-width: 210px; padding: 12px 22px;
+.store { display: inline-flex; align-items: center; gap: 12px; min-width: 210px; padding: 12px 24px 12px 18px;
   border-radius: 999px; text-decoration: none; line-height: 1.2; font: 600 1.1rem var(--display); }
+.store span { display: flex; flex-direction: column; }
+.store svg { width: 30px; height: 30px; flex: none; fill: currentColor; }
+.store.play svg { fill: #3DDC84; filter: drop-shadow(0 1px 1px rgba(0,0,0,.35)); }
 .store small { font: 400 .78rem var(--body); opacity: .85; }
 .store.play { background: linear-gradient(180deg, #B49BFF, #7E5CFF); color: #fff; box-shadow: 0 8px 30px rgba(126,92,255,.5), inset 0 1px 0 rgba(255,255,255,.5); }
 .store.apple { background: rgba(255,255,255,.06); border: 1.5px solid rgba(185,176,230,.45); color: var(--text); }
@@ -162,8 +165,8 @@ footer a { color: var(--muted); }
     <h1 class="title">GRAVITY<span>Balls</span></h1>
     <p class="lede">Swipe any way and gravity follows. Merge matching planets, grow a Singularity and set off a Nova.</p>
     <div class="stores">
-      <a class="store play" href="https://play.google.com/store/apps/details?id=com.gravitygames.gravity&amp;referrer=utm_source%3Dgravitygames.dev%26utm_medium%3Dwebsite"><small>Get it on</small>Google Play</a>
-      <a class="store apple" href="https://apps.apple.com/us/app/gravity-balls-merge-planets/id6844021168"><small>Download on the</small>App Store</a>
+      <a class="store play" href="https://play.google.com/store/apps/details?id=com.gravitygames.gravity&amp;referrer=utm_source%3Dgravitygames.dev%26utm_medium%3Dwebsite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-2.86-1.21-6.08-1.21-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg><span><small>Get it on</small>Google Play</span></a>
+      <a class="store apple" href="https://apps.apple.com/us/app/gravity-balls-merge-planets/id6844021168"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small>App Store</span></a>
     </div>
     <p class="fine">Free to play. No account needed.</p>
   </div>
