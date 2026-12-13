@@ -383,6 +383,16 @@ footer a { color: var(--muted); }
   document.getElementById("reset").addEventListener("click", () => { reset(); lastInput = performance.now(); });
   reset(); if (reduce) lastInput = Infinity; requestAnimationFrame(loop);
 })();
+// Pass ad source (utm_*) from this page's URL into the Play Store referrer, so Play Console shows which ad brought the install.
+(() => {
+  const q = new URLSearchParams(location.search);
+  if (!q.get("utm_source")) return;
+  const ref = new URLSearchParams();
+  for (const k of ["utm_source", "utm_medium", "utm_campaign"]) if (q.get(k)) ref.set(k, q.get(k).slice(0, 60));
+  document.querySelectorAll('a[href^="https://play.google.com/"]').forEach(a => {
+    const u = new URL(a.href); u.searchParams.set("referrer", ref.toString()); a.href = u.toString();
+  });
+})();
 </script>
 </body>
 </html>
