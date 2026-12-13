@@ -125,6 +125,8 @@ h2 { font: 600 clamp(2rem, 4vw, 2.75rem)/1.1 var(--display); margin: 0 0 14px; }
 
 .studio { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; border-top: 1px solid rgba(185,176,230,.2); }
 .next-game { border-radius: 26px; padding: 28px; background: linear-gradient(160deg, rgba(55,211,255,.16), rgba(43,34,112,.3)); border: 1px solid rgba(55,211,255,.35); }
+.next-game { display: flex; gap: 20px; align-items: center; }
+.next-game img { width: 84px; height: 84px; flex: none; border-radius: 20px; box-shadow: 0 10px 30px rgba(180,92,255,.35); }
 .next-game h3 { font: 600 1.6rem var(--display); margin: 0 0 6px; }
 .next-game p { margin: 0; color: var(--muted); }
 .socials { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; padding: 0; list-style: none; }
@@ -243,8 +245,11 @@ footer a { color: var(--muted); }
     </ul>
   </div>
   <div class="next-game">
-    <h3>GRAVITY Swing</h3>
-    <p>Our next game is in development. Follow us to see it first.</p>
+    <img src="assets/blocks-icon-192.png" alt="GRAVITY Blocks app icon" width="84" height="84" loading="lazy">
+    <div>
+      <h3>GRAVITY Blocks</h3>
+      <p>Our next game is in development. Follow us to see it first.</p>
+    </div>
   </div>
 </section>
 </main>
