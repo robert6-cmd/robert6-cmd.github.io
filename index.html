@@ -3,44 +3,386 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gravity Games</title>
-<meta name="description" content="Gravity Games makes GRAVITY Balls, a swipe-to-change-gravity merge puzzle for Android.">
+<title>GRAVITY Balls · Gravity Games</title>
+<meta name="description" content="GRAVITY Balls is a free merge puzzle from Gravity Games. Swipe any way and gravity follows: merge matching planets, grow a Singularity and set off a Nova.">
+<meta name="theme-color" content="#140E3A">
+<link rel="icon" href="assets/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GRAVITY Balls by Gravity Games">
+<meta property="og:description" content="Swipe any way and gravity follows. Merge planets, grow a Singularity, set off a Nova. Free on Google Play and the App Store.">
+<meta property="og:image" content="https://gravitygames.dev/assets/og.jpg">
+<meta property="og:url" content="https://gravitygames.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@GravityGamesDev">
+<link rel="preload" href="assets/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root {
-    --bg: #ffffff; --text: #1d1f2b; --muted: #5a5f73; --accent: #5b3fd1;
-    --line: #e3e5ee; --card: #f6f6fb;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #0b0d24; --text: #e9eaf3; --muted: #a8abc2; --accent: #b9a6ff;
-            --line: #262a4a; --card: #14173a; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text);
-         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
-  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 4px; }
-  h2 { font-size: 1.4rem; margin: 0 0 6px; }
-  .meta { color: var(--muted); margin: 0 0 32px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
-  a { color: var(--accent); }
-  footer { margin-top: 40px; color: var(--muted); font-size: 0.95rem; }
+@font-face { font-family: "Fredoka"; src: url(assets/fredoka.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Lexend"; src: url(assets/lexend.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --night: #140E3A;
+  --deep: #0E0A2B;
+  --panel: #2B2270;
+  --glow: #9C7BFF;
+  --text: #F4F0FF;
+  --muted: #B9B0E6;
+  --pebble: #FFC94A; --droplet: #54A8FF; --orb: #44DDA0; --comet: #FF5FB4;
+  --solar: #FF8F3A; --supernova: #A456FF; --cosmic: #37D3FF; --singularity: #7C3CFF;
+  --display: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--deep); }
+body {
+  margin: 0; color: var(--text); font: 400 1.0625rem/1.65 var(--body);
+  background:
+    radial-gradient(1200px 700px at 78% -10%, #3A2A9A 0%, transparent 60%),
+    radial-gradient(900px 600px at -10% 40%, #24186A 0%, transparent 65%),
+    linear-gradient(var(--night), var(--deep) 70%);
+  min-height: 100vh;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .55;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 33% 72%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 58% 9%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 81% 44%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 91% 83%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 7% 91%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 46% 38%, #fff 50%, transparent 51%);
+}
+a { color: var(--text); }
+a:focus-visible, button:focus-visible, canvas:focus-visible { outline: 3px solid var(--pebble); outline-offset: 3px; border-radius: 10px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: 24px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; padding-block: 22px; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font: 600 1.25rem/1 var(--display); letter-spacing: .01em; }
+.brand img { width: 40px; height: 40px; border-radius: 11px; }
+.top nav { display: flex; gap: 22px; font-size: .95rem; }
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--text); }
+
+.hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; padding-block: 40px 88px; }
+.title { font: 700 clamp(3.4rem, 8.2vw, 6.6rem)/.9 var(--display); margin: 0; letter-spacing: -.01em;
+  background: linear-gradient(180deg, #FFFFFF 0%, #E6DCFF 55%, #B79BFF 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 6px 28px rgba(156,123,255,.45)); }
+.title span { display: block; font-weight: 600; font-size: .5em; line-height: 1.1; margin-top: .12em; padding-left: .08em; }
+.lede { font-size: 1.25rem; line-height: 1.55; color: var(--text); max-width: 30ch; margin: 28px 0 32px; }
+.stores { display: flex; flex-wrap: wrap; gap: 12px; }
+.store { display: inline-flex; flex-direction: column; justify-content: center; min-width: 210px; padding: 12px 22px;
+  border-radius: 999px; text-decoration: none; line-height: 1.2; font: 600 1.1rem var(--display); }
+.store small { font: 400 .78rem var(--body); opacity: .85; }
+.store.play { background: linear-gradient(180deg, #B49BFF, #7E5CFF); color: #fff; box-shadow: 0 8px 30px rgba(126,92,255,.5), inset 0 1px 0 rgba(255,255,255,.5); }
+.store.apple { background: rgba(255,255,255,.06); border: 1.5px solid rgba(185,176,230,.45); color: var(--text); }
+.store:hover { filter: brightness(1.08); }
+.fine { color: var(--muted); font-size: .9rem; margin: 16px 0 0; }
+
+.toy { position: relative; }
+.toy-frame { position: relative; border-radius: 34px; padding: 14px;
+  background: linear-gradient(160deg, rgba(156,123,255,.35), rgba(43,34,112,.4));
+  box-shadow: 0 0 0 1.5px rgba(196,176,255,.55), 0 0 60px rgba(156,123,255,.35); }
+canvas#box { display: block; width: 100%; aspect-ratio: 1; border-radius: 24px; touch-action: none; cursor: grab;
+  background: radial-gradient(circle at 50% 40%, #2A2168 0%, #1A1350 70%); }
+canvas#box:active { cursor: grabbing; }
+.toy-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; color: var(--muted); font-size: .92rem; gap: 12px; }
+.toy-bar strong { color: var(--text); font: 600 1.05rem var(--display); }
+.toy-bar button { font: 500 .9rem var(--body); color: var(--text); background: rgba(255,255,255,.07); border: 1px solid rgba(185,176,230,.35);
+  border-radius: 999px; padding: 6px 16px; cursor: pointer; }
+.toast { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); padding: 6px 16px; border-radius: 999px;
+  background: rgba(20,14,58,.85); border: 1px solid rgba(196,176,255,.5); font: 600 1rem var(--display); white-space: nowrap;
+  opacity: 0; transition: opacity .25s; pointer-events: none; }
+.toast.on { opacity: 1; }
+
+section { padding-block: 72px; }
+h2 { font: 600 clamp(2rem, 4vw, 2.75rem)/1.1 var(--display); margin: 0 0 14px; }
+.section-lede { color: var(--muted); max-width: 60ch; margin: 0 0 40px; }
+.ladder { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.ladder li { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: .85rem; color: var(--muted); text-align: center; flex: 1; }
+.ladder li:last-child { color: var(--text); font-weight: 600; }
+.planet { --c: #fff; width: var(--s); height: var(--s); border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0 6%, transparent 22%),
+              radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--c), #fff 30%) 0%, var(--c) 45%, color-mix(in srgb, var(--c), #000 45%) 100%);
+  box-shadow: 0 0 calc(var(--s) * .35) color-mix(in srgb, var(--c), transparent 55%); }
+.nova-line { margin-top: 34px; font: 500 1.15rem var(--display); color: var(--text); }
+
+.shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: 0; padding: 0; list-style: none; }
+.shots figure { margin: 0; }
+.shots img { width: 100%; height: auto; display: block; border-radius: 22px; border: 1.5px solid rgba(196,176,255,.35); }
+.shots figcaption { margin-top: 12px; font: 500 1rem var(--display); }
+
+.features { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 56px; list-style: none; padding: 0; margin: 0; max-width: 900px; }
+.features li { padding-left: 30px; position: relative; }
+.features li::before { content: ""; position: absolute; left: 0; top: .45em; width: 14px; height: 14px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 12%, var(--glow) 40%, var(--panel) 100%); }
+.features b { display: block; font: 600 1.15rem var(--display); }
+.features span { color: var(--muted); }
+
+.studio { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; border-top: 1px solid rgba(185,176,230,.2); }
+.next-game { border-radius: 26px; padding: 28px; background: linear-gradient(160deg, rgba(55,211,255,.16), rgba(43,34,112,.3)); border: 1px solid rgba(55,211,255,.35); }
+.next-game h3 { font: 600 1.6rem var(--display); margin: 0 0 6px; }
+.next-game p { margin: 0; color: var(--muted); }
+.socials { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; padding: 0; list-style: none; }
+.socials a { display: inline-block; padding: 8px 18px; border-radius: 999px; text-decoration: none; background: rgba(255,255,255,.06); border: 1px solid rgba(185,176,230,.3); font-size: .95rem; }
+.socials a:hover { background: rgba(255,255,255,.12); }
+
+footer { padding-block: 40px 56px; color: var(--muted); font-size: .92rem; border-top: 1px solid rgba(185,176,230,.2); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+footer a { color: var(--muted); }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; gap: 40px; padding-block-start: 16px; }
+  .toy { max-width: 460px; }
+  .shots { grid-template-columns: repeat(4, 62%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .shots li { scroll-snap-align: start; }
+  .features, .studio { grid-template-columns: 1fr; }
+  .top nav { display: none; }
+  .ladder { flex-wrap: wrap; row-gap: 22px; gap: 0; }
+  .ladder li { flex: 0 0 25%; font-size: .75rem; }
+  .ladder .planet { width: calc(var(--s) * .62); height: calc(var(--s) * .62); }
+}
 </style>
 </head>
 <body>
-<main>
-<h1>Gravity Games</h1>
-<p class="meta">Small, colourful games for everyone.</p>
 
-<div class="card">
-  <h2>GRAVITY Balls</h2>
-  <p>Swipe in any direction and gravity follows. Match two planets of the same kind and they merge into a bigger one, from tiny Pebbles all the way up to glowing Singularities. Merge two Singularities and they erupt into a Nova!</p>
-  <p>Coming soon to Google Play for Android.</p>
-  <p><a href="privacy/">Privacy policy</a></p>
+<header class="wrap top">
+  <a class="brand" href="./"><img src="assets/icon-192.png" alt="" width="40" height="40">Gravity Games</a>
+  <nav aria-label="Main">
+    <a href="#planets">How it plays</a>
+    <a href="#inside">Inside the game</a>
+    <a href="#studio">The studio</a>
+  </nav>
+</header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <h1 class="title">GRAVITY<span>Balls</span></h1>
+    <p class="lede">Swipe any way and gravity follows. Merge matching planets, grow a Singularity and set off a Nova.</p>
+    <div class="stores">
+      <a class="store play" href="https://play.google.com/store/apps/details?id=com.gravitygames.gravity&amp;referrer=utm_source%3Dgravitygames.dev%26utm_medium%3Dwebsite"><small>Get it on</small>Google Play</a>
+      <a class="store apple" href="https://apps.apple.com/us/app/gravity-balls-merge-planets/id6844021168"><small>Download on the</small>App Store</a>
+    </div>
+    <p class="fine">Free to play. No account needed.</p>
+  </div>
+
+  <div class="toy">
+    <div class="toy-frame">
+      <canvas id="box" width="800" height="800" tabindex="0" role="img"
+        aria-label="A playable gravity box. Swipe or drag inside it, or press the arrow keys, to change gravity and merge planets."></canvas>
+      <div class="toast" id="toast" aria-live="polite"></div>
+    </div>
+    <div class="toy-bar">
+      <span>Swipe the box, or click it and use the arrow keys.</span>
+      <span><strong id="score">0</strong> <button type="button" id="reset">Reset</button></span>
+    </div>
+  </div>
 </div>
 
-<footer>
-  Contact: <a href="mailto:gravitygames.support@gmail.com">gravitygames.support@gmail.com</a>
-</footer>
+<section id="planets">
+  <div class="wrap">
+    <h2>Eight planets, one goal</h2>
+    <p class="section-lede">Two of the same planet merge into the next size up. The big ones start to crack as they grow.</p>
+    <ol class="ladder">
+      <li><span class="planet" style="--c:var(--pebble);--s:22px"></span>Pebble</li>
+      <li><span class="planet" style="--c:var(--droplet);--s:28px"></span>Droplet</li>
+      <li><span class="planet" style="--c:var(--orb);--s:35px"></span>Orb</li>
+      <li><span class="planet" style="--c:var(--comet);--s:43px"></span>Comet</li>
+      <li><span class="planet" style="--c:var(--solar);--s:53px"></span>Solar</li>
+      <li><span class="planet" style="--c:var(--supernova);--s:64px"></span>Supernova</li>
+      <li><span class="planet" style="--c:var(--cosmic);--s:78px"></span>Cosmic</li>
+      <li><span class="planet" style="--c:var(--singularity);--s:94px"></span>Singularity</li>
+    </ol>
+    <p class="nova-line">Merge two Singularities and they erupt into a Nova that clears the board around it.</p>
+  </div>
+</section>
+
+<section id="inside">
+  <div class="wrap">
+    <h2>Inside the game</h2>
+    <p class="section-lede">Real screens from GRAVITY Balls.</p>
+    <ul class="shots">
+      <li><figure><img src="assets/shot-play.webp" alt="A GRAVITY Balls board full of glossy planets" width="540" height="950" loading="lazy"><figcaption>Bend gravity</figcaption></figure></li>
+      <li><figure><img src="assets/shot-nova.webp" alt="A Nova burst with a score bonus" width="540" height="950" loading="lazy"><figcaption>Set off a Nova</figcaption></figure></li>
+      <li><figure><img src="assets/shot-tiers.webp" alt="Large cracked planets on the board" width="540" height="950" loading="lazy"><figcaption>Watch them crack</figcaption></figure></li>
+      <li><figure><img src="assets/shot-store.webp" alt="The in-game store with planet skins" width="540" height="950" loading="lazy"><figcaption>Unlock 190 looks</figcaption></figure></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Something to come back for</h2>
+    <p class="section-lede">Some features are on Android first; the iPhone version is catching up.</p>
+    <ul class="features">
+      <li><b>Weekly leaderboard</b><span>The top players each week win Gravity Cores and crates. (Android)</span></li>
+      <li><b>Daily rewards</b><span>A 7-day login streak and three new challenges every day.</span></li>
+      <li><b>203 achievements</b><span>Each one pays out Cores for the store.</span></li>
+      <li><b>Cosmetics only</b><span>Skins, colours and Nova effects change the look, never the game. Cores can't be bought.</span></li>
+      <li><b>Your progress is safe</b><span>Cloud save with Google Play Games (Android) and backup codes.</span></li>
+      <li><b>One-finger controls</b><span>Swipe up, down, left or right. That's the whole tutorial.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="studio" class="wrap studio">
+  <div>
+    <h2>Gravity Games</h2>
+    <p>We're a one-person indie studio making small, colourful mobile games where physics does the fun part. GRAVITY Balls is the first.</p>
+    <ul class="socials" aria-label="Gravity Games on social media">
+      <li><a href="https://www.tiktok.com/@gravitygamesdev">TikTok</a></li>
+      <li><a href="https://www.instagram.com/gravitygamesdev">Instagram</a></li>
+      <li><a href="https://www.youtube.com/@gravitygamesdev">YouTube</a></li>
+      <li><a href="https://x.com/GravityGamesDev">X</a></li>
+      <li><a href="https://www.facebook.com/profile.php?id=61596635597144">Facebook</a></li>
+    </ul>
+  </div>
+  <div class="next-game">
+    <h3>GRAVITY Swing</h3>
+    <p>Our next game is in development. Follow us to see it first.</p>
+  </div>
+</section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Gravity Games</span>
+    <span>Help: <a href="mailto:gravitygames.support@gmail.com">gravitygames.support@gmail.com</a></span>
+    <a href="privacy/">Privacy policy</a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const TIERS = [
+    { name: "Pebble", r: 15, c: "#FFC94A" }, { name: "Droplet", r: 19, c: "#54A8FF" },
+    { name: "Orb", r: 24, c: "#44DDA0" }, { name: "Comet", r: 30, c: "#FF5FB4" },
+    { name: "Solar", r: 37, c: "#FF8F3A" }, { name: "Supernova", r: 45, c: "#A456FF" },
+    { name: "Cosmic", r: 55, c: "#37D3FF" }, { name: "Singularity", r: 66, c: "#7C3CFF" },
+  ];
+  const cv = document.getElementById("box"), ctx = cv.getContext("2d");
+  const scoreEl = document.getElementById("score"), toast = document.getElementById("toast");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const W = 400, S = cv.width / W, G = 900;
+  let balls, gx, gy, score, best, flashes, lastInput, toastT;
+
+  function shade(hex, f) {
+    const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    const m = v => Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f);
+    return `rgb(${m(r)},${m(g)},${m(b)})`;
+  }
+  function add(t, x, y, vx = 0, vy = 0) { balls.push({ t, x, y, vx, vy, r: TIERS[t].r, age: 0 }); }
+  function reset() {
+    balls = []; gx = 0; gy = 1; score = 0; best = 0; flashes = []; lastInput = 0;
+    for (let i = 0; i < 10; i++) add(Math.floor(Math.random() * 4), 40 + Math.random() * 320, 30 + Math.random() * 200);
+    scoreEl.textContent = "0";
+  }
+  function say(msg) {
+    toast.textContent = msg; toast.classList.add("on");
+    clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove("on"), 1600);
+  }
+  function setGravity(dx, dy, user) {
+    gx = dx; gy = dy; if (user) lastInput = performance.now();
+    const t = Math.floor(Math.random() * 3), r = TIERS[t].r;
+    for (let tries = 0; tries < 12; tries++) {
+      const along = r + Math.random() * (W - 2 * r);
+      const x = dx ? (dx > 0 ? r : W - r) : along, y = dy ? (dy > 0 ? r : W - r) : along;
+      if (balls.every(b => Math.hypot(b.x - x, b.y - y) > b.r + r)) { add(t, x, y, dx * 120, dy * 120); return; }
+    }
+    if (user) say("Board's full. Hit Reset");
+  }
+
+  function step(dt) {
+    for (const b of balls) { b.vx += gx * G * dt; b.vy += gy * G * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.age += dt; b.vx *= .995; b.vy *= .995; }
+    for (let it = 0; it < 4; it++) {
+      for (let i = 0; i < balls.length; i++) {
+        const a = balls[i];
+        for (let j = i + 1; j < balls.length; j++) {
+          const b = balls[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .01, o = a.r + b.r - d;
+          if (o <= 0) continue;
+          if (a.t === b.t && a.age > .12 && b.age > .12 && !a.dead && !b.dead) { merge(a, b); continue; }
+          const nx = dx / d, ny = dy / d, ma = a.r * a.r, mb = b.r * b.r, tot = ma + mb;
+          a.x -= nx * o * mb / tot; a.y -= ny * o * mb / tot; b.x += nx * o * ma / tot; b.y += ny * o * ma / tot;
+          const rv = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+          if (rv < 0) { const imp = -1.15 * rv / (1 / ma + 1 / mb); a.vx -= imp * nx / ma; a.vy -= imp * ny / ma; b.vx += imp * nx / mb; b.vy += imp * ny / mb; }
+        }
+      }
+      for (const b of balls) {
+        if (b.x < b.r) { b.x = b.r; b.vx *= -.2; } if (b.x > W - b.r) { b.x = W - b.r; b.vx *= -.2; }
+        if (b.y < b.r) { b.y = b.r; b.vy *= -.2; } if (b.y > W - b.r) { b.y = W - b.r; b.vy *= -.2; }
+      }
+    }
+    balls = balls.filter(b => !b.dead);
+    flashes = flashes.filter(f => (f.t += dt) < f.life);
+  }
+  function merge(a, b) {
+    a.dead = b.dead = true;
+    const x = (a.x + b.x) / 2, y = (a.y + b.y) / 2;
+    if (a.t === TIERS.length - 1) {
+      score += 4000; flashes.push({ x, y, t: 0, life: 1.1, nova: true });
+      for (const o of balls) { if (o.dead) continue; const d = Math.hypot(o.x - x, o.y - y) || 1;
+        if (d < 150 && o.t < 3) o.dead = true; else { o.vx += (o.x - x) / d * 500; o.vy += (o.y - y) / d * 500; } }
+      say("NOVA!");
+    } else {
+      const t = a.t + 1; add(t, x, y, (a.vx + b.vx) / 2, (a.vy + b.vy) / 2);
+      score += (t + 1) * (t + 1) * 10; flashes.push({ x, y, t: 0, life: .35, c: TIERS[t].c, r: TIERS[t].r });
+      if (t > best) { best = t; if (t >= 3) say(`You made a ${TIERS[t].name}!`); }
+    }
+    scoreEl.textContent = score.toLocaleString();
+  }
+
+  function draw() {
+    ctx.setTransform(S, 0, 0, S, 0, 0); ctx.clearRect(0, 0, W, W);
+    for (const b of balls) {
+      const c = TIERS[b.t].c;
+      ctx.save(); ctx.shadowColor = c; ctx.shadowBlur = b.r * .6;
+      const g = ctx.createRadialGradient(b.x - b.r * .3, b.y - b.r * .35, b.r * .1, b.x, b.y, b.r);
+      g.addColorStop(0, shade(c, .45)); g.addColorStop(.55, c); g.addColorStop(1, shade(c, -.45));
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7); ctx.fill(); ctx.restore();
+      ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.beginPath();
+      ctx.ellipse(b.x - b.r * .35, b.y - b.r * .42, b.r * .28, b.r * .16, -.6, 0, 7); ctx.fill();
+      if (b.t >= 5) {
+        ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 1.3; ctx.beginPath();
+        for (let k = 0; k < b.t - 3; k++) { const a = k * 2.1 + b.t; ctx.moveTo(b.x + Math.cos(a) * b.r * .2, b.y + Math.sin(a) * b.r * .2);
+          ctx.lineTo(b.x + Math.cos(a + .4) * b.r * .6, b.y + Math.sin(a + .4) * b.r * .6); ctx.lineTo(b.x + Math.cos(a + .1) * b.r * .9, b.y + Math.sin(a + .1) * b.r * .9); }
+        ctx.stroke();
+      }
+    }
+    for (const f of flashes) {
+      const p = f.t / f.life;
+      ctx.strokeStyle = f.nova ? `rgba(230,215,255,${1 - p})` : f.c; ctx.globalAlpha = f.nova ? 1 : 1 - p;
+      ctx.lineWidth = f.nova ? 6 : 3; ctx.beginPath(); ctx.arc(f.x, f.y, f.nova ? 20 + p * 220 : f.r + p * 18, 0, 7); ctx.stroke(); ctx.globalAlpha = 1;
+    }
+  }
+
+  let prev = performance.now(), autoDir = 0, lastAuto = 0;
+  const DIRS = [[0, 1], [1, 0], [0, -1], [-1, 0]];
+  function loop(now) {
+    const dt = Math.min(.033, (now - prev) / 1000); prev = now;
+    if (!reduce && now - lastInput > 3500 && now - lastAuto > 3500 && document.visibilityState === "visible") {
+      lastAuto = now; autoDir = (autoDir + 1) % 4; setGravity(...DIRS[autoDir], false);
+    }
+    for (let i = 0; i < 2; i++) step(dt / 2);
+    draw(); requestAnimationFrame(loop);
+  }
+
+  let sx = 0, sy = 0, down = false;
+  cv.addEventListener("pointerdown", e => { down = true; sx = e.clientX; sy = e.clientY; cv.setPointerCapture(e.pointerId); lastInput = performance.now(); });
+  cv.addEventListener("pointerup", e => {
+    if (!down) return; down = false;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.hypot(dx, dy) < 20) return;
+    Math.abs(dx) > Math.abs(dy) ? setGravity(Math.sign(dx), 0, true) : setGravity(0, Math.sign(dy), true);
+  });
+  cv.addEventListener("keydown", e => {
+    const k = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
+    if (k) { e.preventDefault(); setGravity(...k, true); }
+  });
+  document.getElementById("reset").addEventListener("click", () => { reset(); lastInput = performance.now(); });
+  reset(); if (reduce) lastInput = Infinity; requestAnimationFrame(loop);
+})();
+</script>
 </body>
 </html>
