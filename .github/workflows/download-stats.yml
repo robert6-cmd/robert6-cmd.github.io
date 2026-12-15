@@ -5,6 +5,7 @@ on:
   workflow_dispatch: {}     # "Run workflow" button for a manual update
 permissions:
   contents: write
+  id-token: write           # keyless Google sign-in (no key file stored anywhere)
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -13,10 +14,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Google sign-in (keyless)
+        id: gauth
+        continue-on-error: true
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/460659431814/locations/global/workloadIdentityPools/github/providers/github-actions
+          service_account: download-stats@gravity-balls-515519.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/devstorage.read_only
       - name: Fetch store numbers
         env:
-          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-          PLAY_REPORTS_BUCKET: ${{ secrets.PLAY_REPORTS_BUCKET }}
+          PLAY_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
@@ -27,5 +36,6 @@ jobs:
         run: |
           git config user.name "download-stats-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stats/downloads.json stats/apple-daily.json 2>/dev/null || true
+          git add stats/downloads.json
+          [ -f stats/apple-daily.json ] && git add stats/apple-daily.json
           git diff --cached --quiet || (git commit -m "Update download count" && git push)
