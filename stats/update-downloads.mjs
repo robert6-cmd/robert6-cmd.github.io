@@ -3,8 +3,10 @@
 // first-time downloads from Apple's Sales and Trends reports, then writes stats/downloads.json.
 // Credentials come only from environment variables (GitHub Secrets); none are stored here.
 //
-//   PLAY_SERVICE_ACCOUNT_JSON  service-account JSON key (Play Console: download bulk reports)
-//   PLAY_REPORTS_BUCKET        e.g. pubsite_prod_rev_1234567890 (Play Console > Download reports)
+//   PLAY_ACCESS_TOKEN          short-lived Google token from keyless GitHub sign-in (Workload
+//                              Identity Federation, service account download-stats@gravity-balls-515519)
+//   PLAY_SERVICE_ACCOUNT_JSON  (alternative) service-account JSON key
+//   PLAY_REPORTS_BUCKET        optional, defaults to the account's bucket below
 //   ASC_KEY_ID, ASC_ISSUER_ID, ASC_PRIVATE_KEY (.p8 text), ASC_VENDOR_NUMBER
 // Missing credentials for one store keep that store's last known number.
 import crypto from "node:crypto";
@@ -13,6 +15,7 @@ import zlib from "node:zlib";
 
 const PACKAGE = "com.gravitygames.gravity";
 const APPLE_ID = "6844021168";
+const PLAY_BUCKET = "pubsite_prod_4983151811333522046"; // not secret: only readable with access
 const APPLE_START = "2026-12-01";            // first day to count Apple downloads from
 const APPLE_FIRST_DOWNLOAD = new Set(["1", "1F", "1T", "F1"]); // not updates (7) or re-downloads (3)
 const OUT = new URL("./downloads.json", import.meta.url);
@@ -53,9 +56,10 @@ async function googleToken(sa) {
 }
 
 async function playInstalls() {
-  const raw = process.env.PLAY_SERVICE_ACCOUNT_JSON, bucket = process.env.PLAY_REPORTS_BUCKET;
-  if (!raw || !bucket) { console.log("Play: no credentials, keeping last value"); return null; }
-  const token = await googleToken(JSON.parse(raw));
+  const raw = process.env.PLAY_SERVICE_ACCOUNT_JSON, bucket = process.env.PLAY_REPORTS_BUCKET || PLAY_BUCKET;
+  let token = process.env.PLAY_ACCESS_TOKEN;
+  if (!token && raw) token = await googleToken(JSON.parse(raw));
+  if (!token) { console.log("Play: no credentials, keeping last value"); return null; }
   const auth = { authorization: `Bearer ${token}` };
   const prefix = `stats/installs/installs_${PACKAGE}_`;
   const list = await fetch(`https://storage.googleapis.com/storage/v1/b/${bucket}/o?prefix=${encodeURIComponent(prefix)}`, { headers: auth });
