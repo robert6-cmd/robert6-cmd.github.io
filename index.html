@@ -403,14 +403,12 @@ footer a { color: var(--muted); }
 })();
 </script>
 <script>
-/* Download counter: stats/downloads.json is refreshed daily by a GitHub Action.
-   Shown only from 1,000 downloads, rounded down to a milestone (e.g. 5,000+). */
+/* Download counter: stats/downloads.json is refreshed daily by a GitHub Action
+   (Google Play + App Store). Shows the exact total (owner, 2026-12-14). */
 fetch('stats/downloads.json', {cache: 'no-store'}).then(r => r.json()).then(d => {
-  const steps = [1e3, 2e3, 5e3, 1e4, 2e4, 5e4, 1e5, 2e5, 5e5, 1e6, 2e6, 5e6, 1e7];
-  const hit = steps.filter(n => d.total >= n).pop();
-  if (!hit) return;
+  if (!(d.total > 0)) return;
   const el = document.getElementById('dl');
-  el.textContent = ' ' + hit.toLocaleString('en-US') + '+ downloads.';
+  el.textContent = ' ' + d.total.toLocaleString('en-US') + (d.total === 1 ? ' download' : ' downloads') + ' and counting.';
   el.hidden = false;
 }).catch(() => {});
 </script>
