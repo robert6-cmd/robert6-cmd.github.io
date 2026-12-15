@@ -1,0 +1,31 @@
+name: Update download count
+on:
+  schedule:
+    - cron: "17 9 * * *"   # every day, 09:17 UTC
+  workflow_dispatch: {}     # "Run workflow" button for a manual update
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch store numbers
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          PLAY_REPORTS_BUCKET: ${{ secrets.PLAY_REPORTS_BUCKET }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          ASC_VENDOR_NUMBER: ${{ secrets.ASC_VENDOR_NUMBER }}
+        run: node stats/update-downloads.mjs
+      - name: Save if changed
+        if: always()
+        run: |
+          git config user.name "download-stats-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats/downloads.json stats/apple-daily.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Update download count" && git push)
