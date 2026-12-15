@@ -35,13 +35,13 @@
 <body>
 <main>
 <h1>GRAVITY Balls Privacy Policy</h1>
-<p class="meta">Gravity Games · Effective date: November 21, 2026</p>
+<p class="meta">Gravity Games · Effective date: December 15, 2026</p>
 
 <div class="summary">
 <p><strong>In short:</strong></p>
 <ul>
   <li>GRAVITY Balls has no accounts of its own. It does not ask for your name, email address, photos, contacts, location, camera or microphone.</li>
-  <li>Players aged 13 and over can keep their progress in their Google account through Google Play Games (cloud saves). Players under 13 are never signed in.</li>
+  <li>Players aged 13 and over can keep their progress in their Google account through Google Play Games (cloud saves). On iPhone and iPad, players aged 13 and over are signed in with Apple Game Center for the leaderboards. Players under 13 are never signed in.</li>
   <li>Your game progress is stored on your device, and with Google Play Games if you use it. Gravity Games does not receive it.</li>
   <li>When the game shows ads, they come from Google AdMob. Every ad request is marked child-directed, ads are not personalised, and they are limited to family-friendly (G-rated) content.</li>
   <li>The game contains no analytics, no tracking and no chat.</li>
@@ -77,8 +77,27 @@
   <li><strong>Sign-in.</strong> Google Play Games signs you in automatically with the Play Games profile on your device. If it does not, you can sign in from Settings → Progress Backup, or simply not use cloud saves. The game works the same either way.</li>
   <li><strong>What is saved.</strong> The same game progress and settings that are stored on your device (section 3), plus a short description (number of games and best score). It contains no names or contact details.</li>
   <li><strong>What Google handles.</strong> Google Play Games receives your Play Games profile (gamer name and avatar, which the game never shows or stores) and the saved game, and Google's software collects diagnostic and usage data to keep the service working, under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>. Data is encrypted in transit. The game can only read and write its own saved game for your profile.</li>
-  <li><strong>We do not receive it.</strong> Gravity Games has no server and cannot see your saved game or your Google account.</li>
+  <li><strong>We do not receive it.</strong> Gravity Games cannot see your saved game or your Google account.</li>
   <li><strong>Players under 13</strong> (or anyone who has not answered the age question) are never signed in to Google Play Games, and their progress stays on their device.</li>
+  <li><strong>iPhone and iPad.</strong> Google Play Games is not used on Apple devices, and there are no cloud saves there: your progress stays on your device (and in your own device backups, handled by Apple). Leaderboards on Apple devices use Apple Game Center (section 4b).</li>
+</ul>
+
+<h2>4a. Leaderboards and leaderboard names (players 13 and over)</h2>
+<p>Players who are signed in to Google Play Games appear on the game's public leaderboards (High Score and Time Played).</p>
+<ul>
+  <li><strong>What the leaderboards show.</strong> Your best score and your total time spent playing (time in a game, not in menus), with your Play Games gamer name (Game Center nickname on Apple devices), or your leaderboard name if you choose one. Other players can see this.</li>
+  <li><strong>What we store for the leaderboards.</strong> Your best score, your total play time, your Play Games gamer name and your Play Games player ID (on Apple devices: your Game Center nickname and your Firebase user ID) are stored in Google Cloud Firestore (part of Google Firebase) so everyone signed in can be ranked. Your scores are also sent to Google Play Games Services (Apple Game Center on Apple devices). These values only ever come from your game statistics.</li>
+  <li><strong>Leaderboard names (optional).</strong> You can choose a name to show on the leaderboards instead of your Play Games gamer name. Each name can be used by only one player. We store the name you choose and your Play Games player ID (a random number Google gives your Play Games profile for this game) in Google Cloud Firestore, part of Google Firebase, so the name follows your Play Games account. To prove the name is yours, the game signs in to Firebase Authentication with your Play Games account. Google processes this data for us under the <a href="https://firebase.google.com/terms/data-processing-terms">Firebase data processing terms</a>.</li>
+  <li><strong>Rules for names.</strong> Names must not be offensive. Offensive names are blocked when you type them, players can report a name from the leaderboard, and we remove names that break this rule. A report contains the reported name and both players' Play Games player IDs.</li>
+  <li><strong>Players under 13</strong> are never signed in to Google Play Games or Game Center, so they do not appear on leaderboards and cannot choose a name.</li>
+</ul>
+
+<h2 id="game-center">4b. Apple Game Center (iPhone and iPad, players 13 and over)</h2>
+<p>On Apple devices, players aged 13 and over are signed in to <strong>Apple Game Center</strong>, a service of Apple Inc., if Game Center is turned on in the device's Settings app.</p>
+<ul>
+  <li><strong>Apple's leaderboards.</strong> Your best score and play time are sent to Game Center's own leaderboards, which Apple shows to other Game Center players under Apple's <a href="https://www.apple.com/legal/privacy/">Privacy Policy</a>.</li>
+  <li><strong>The game's shared leaderboard.</strong> iPhone and Android players share the same leaderboards (section 4a). To prove who you are, the game asks Game Center for a one-time signature and sends it to Firebase Authentication (part of Google Firebase), which checks it with Apple. Firebase then gives your Game Center profile a random user ID for this game. Your Game Center nickname is shown on the leaderboard until you choose a leaderboard name.</li>
+  <li><strong>Players under 13</strong> (or anyone who has not answered the age question) are never signed in to Game Center by the game and do not appear on any leaderboard.</li>
 </ul>
 
 <h2>5. Advertising</h2>
@@ -87,32 +106,35 @@
 <ul>
   <li>Every ad request is marked as <strong>child-directed</strong>, for all players. Under Google's rules, this means ads are <strong>not personalised</strong>, and are not based on your interests or on your activity in other apps or websites. There is no remarketing.</li>
   <li>Ads are limited to content rated <strong>G</strong> (suitable for general audiences).</li>
-  <li>The game does not request the Android permission that gives access to the device's advertising ID.</li>
+  <li>The game does not request the Android permission that gives access to the device's advertising ID. On iPhone and iPad, the game never asks for permission to track you (App Tracking Transparency), so the Apple advertising identifier (IDFA) is not available to the ads software.</li>
   <li>We use Google AdMob only: no other ad networks and no ad mediation.</li>
   <li>If you buy the optional "Remove Ads" upgrade (when it is offered), the ads software is not started at all.</li>
 </ul>
 <p>Google's use of this information is described in <a href="https://policies.google.com/technologies/ads">How Google uses information from sites or apps that use its services</a> and in <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>. We do not receive any information that identifies you from Google.</p>
 
 <h2>6. Purchases</h2>
-<p>The game may offer optional in-app purchases (for example, removing ads). Purchases are processed by Google Play. We never receive your payment details. Google tells us only that a purchase was made, so the game can unlock it. Gravity Cores, the in-game currency, cannot be bought with real money.</p>
+<p>The game may offer optional in-app purchases (for example, removing ads). Purchases are processed by Google Play, or by the Apple App Store on Apple devices. We never receive your payment details. Google or Apple tells us only that a purchase was made, so the game can unlock it. Gravity Cores, the in-game currency, cannot be bought with real money.</p>
 
 <h2>7. What we do not do</h2>
 <ul>
-  <li>We do not ask for, collect or store names, email addresses, phone numbers, photos, contacts or precise location.</li>
+  <li>We do not ask for, collect or store your real name, email address, phone number, photos, contacts or precise location. The only name we store is the optional leaderboard name you make up yourself (section 4a).</li>
   <li>We do not use analytics, crash-reporting or tracking services.</li>
   <li>We do not sell or share personal information, and we do not use it for targeted advertising.</li>
-  <li>The game has no chat, no profiles of its own and no way to share content with other players.</li>
+  <li>The game has no chat and no way to send messages or content to other players. The only thing other players can see is your leaderboard entry (section 4a).</li>
 </ul>
 
 <h2>8. Children</h2>
-<p>We do not knowingly collect personal information from children. The game works the same way for every player, and every ad request is treated as coming from a child (section 5). Players under 13 are never signed in to Google Play Games (section 4). If you are a parent or guardian and have a question about your child's use of the game, contact us at <a href="mailto:gravitygames.support@gmail.com">gravitygames.support@gmail.com</a> and we will help.</p>
+<p>We do not knowingly collect personal information from children. The game works the same way for every player, and every ad request is treated as coming from a child (section 5). Players under 13 are never signed in to Google Play Games or Game Center (sections 4 and 4b). If you are a parent or guardian and have a question about your child's use of the game, contact us at <a href="mailto:gravitygames.support@gmail.com">gravitygames.support@gmail.com</a> and we will help.</p>
 
 <h2>9. Keeping and deleting your information</h2>
-<p>We do not hold any of your information on our own systems, so there is nothing for us to delete. You are in control:</p>
+<p>The only information we hold is your leaderboard entry (best score, play time, Play Games gamer name and player ID, or Game Center nickname and Firebase user ID), an optional leaderboard name, and any reports about names (section 4a). Everything else is under your control:</p>
 <ul>
-  <li><strong>Game data on your device:</strong> uninstall the game, or clear its storage in Android Settings → Apps → GRAVITY Balls → Storage.</li>
+  <li><strong>Game data on your device:</strong> uninstall the game, or clear its storage in Android Settings → Apps → GRAVITY Balls → Storage. On iPhone and iPad, delete the app.</li>
   <li><strong>Android backup:</strong> manage or delete it in your Google account's backup settings.</li>
   <li><strong>Google Play Games cloud save:</strong> delete the game's data, or your whole Play Games profile, from your <a href="https://play.google.com/games/profile">Play Games profile</a> or your <a href="https://myaccount.google.com">Google Account</a>.</li>
+  <li><strong>Leaderboard entry and name:</strong> change your name any time on the leaderboard screen. To have your entry or name deleted, email <a href="mailto:gravitygames.support@gmail.com">gravitygames.support@gmail.com</a> from any address with the name, and we will delete it within 30 days. Names and reports are kept until then or until the game is discontinued.</li>
+  <li><strong>Game Center:</strong> turn it off, or manage your Game Center profile and data, in the Settings app → Game Center, and see Apple's <a href="https://www.apple.com/legal/privacy/">Privacy Policy</a>.</li>
+  <li><strong>Leaderboard scores:</strong> managed by Google Play Games; you can hide or delete your Play Games activity in your <a href="https://play.google.com/games/profile">Play Games profile</a>.</li>
   <li><strong>Ad-related data held by Google:</strong> see <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> for your choices and rights.</li>
 </ul>
 
