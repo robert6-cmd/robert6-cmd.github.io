@@ -134,6 +134,30 @@ h2 { font: 600 clamp(2rem, 4vw, 2.75rem)/1.1 var(--display); margin: 0 0 14px; }
 .socials a:hover { background: rgba(255,255,255,.12); }
 
 footer { padding-block: 40px 56px; color: var(--muted); font-size: .92rem; border-top: 1px solid rgba(185,176,230,.2); }
+/* Download counter band (owner, 2026-12-14: make the downloads a big deal) */
+.downloads { padding-block: 40px 56px; }
+.dl-card { position: relative; max-width: 760px; margin: 0 auto; padding: 40px 28px 32px; text-align: center;
+  border-radius: 32px; background: linear-gradient(180deg, rgba(124,92,255,.22), rgba(43,34,112,.35));
+  border: 1px solid rgba(190,170,255,.35); box-shadow: 0 0 60px rgba(156,123,255,.25), inset 0 1px 0 rgba(255,255,255,.12); overflow: hidden; }
+.dl-card::before { content: ""; position: absolute; inset: -40% 20% auto; height: 260px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(164,86,255,.45), transparent); pointer-events: none; }
+.dl-num { position: relative; font-family: var(--display); font-weight: 700; line-height: 1; font-size: clamp(72px, 16vw, 148px);
+  background: linear-gradient(180deg, #fff 20%, #C9B4FF 70%, #9C7BFF); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 6px 30px rgba(156,123,255,.55)); font-variant-numeric: tabular-nums; }
+.dl-label { position: relative; font-family: var(--display); font-size: clamp(22px, 3.4vw, 30px); margin-top: 6px; }
+.dl-split { position: relative; display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin-top: 20px; color: var(--muted); font-size: 17px; }
+.dl-split span { display: inline-flex; align-items: center; gap: 8px; }
+.dl-split svg { width: 22px; height: 22px; fill: currentColor; }
+.dl-split .android svg { fill: #3DDC84; }
+.dl-split b { color: var(--text); font-weight: 600; }
+.dl-goal { position: relative; max-width: 440px; margin: 26px auto 0; }
+.dl-bar { height: 12px; border-radius: 99px; background: rgba(255,255,255,.1); overflow: hidden; }
+.dl-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #54A8FF, #A456FF, #FF5FB4);
+  box-shadow: 0 0 16px rgba(164,86,255,.8); transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+.dl-goal p { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+.dl-fine { position: relative; margin: 18px 0 0; color: var(--muted); font-size: 13px; opacity: .8; }
+@media (prefers-reduced-motion: reduce) { .dl-bar i { transition: none; } }
+
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
 footer a { color: var(--muted); }
 
@@ -185,6 +209,21 @@ footer a { color: var(--muted); }
     </div>
   </div>
 </div>
+
+<section class="downloads" id="downloads" hidden aria-labelledby="dl-label">
+  <div class="wrap">
+    <div class="dl-card">
+      <div class="dl-num" id="dl-num">0</div>
+      <div class="dl-label" id="dl-label">downloads and counting</div>
+      <div class="dl-split" id="dl-split"></div>
+      <div class="dl-goal">
+        <div class="dl-bar" role="progressbar" aria-label="Progress to the next milestone" aria-valuemin="0" id="dl-bar"><i></i></div>
+        <p id="dl-goal"></p>
+      </div>
+      <p class="dl-fine" id="dl-fine">Updated daily from Google Play and the App Store.</p>
+    </div>
+  </div>
+</section>
 
 <section id="planets">
   <div class="wrap">
@@ -404,12 +443,44 @@ footer a { color: var(--muted); }
 </script>
 <script>
 /* Download counter: stats/downloads.json is refreshed daily by a GitHub Action
-   (Google Play + App Store). Shows the exact total (owner, 2026-12-14). */
+   (Google Play + App Store). Exact total in the hero line and a big band below it. */
 fetch('stats/downloads.json', {cache: 'no-store'}).then(r => r.json()).then(d => {
   if (!(d.total > 0)) return;
+  const fmt = n => n.toLocaleString('en-US');
+  const word = d.total === 1 ? ' download' : ' downloads';
   const el = document.getElementById('dl');
-  el.textContent = ' ' + d.total.toLocaleString('en-US') + (d.total === 1 ? ' download' : ' downloads') + ' and counting.';
+  el.textContent = ' ' + fmt(d.total) + word + ' and counting.';
   el.hidden = false;
+
+  const band = document.getElementById('downloads');
+  band.hidden = false;
+  document.getElementById('dl-label').textContent = (d.total === 1 ? 'download' : 'downloads') + ' and counting';
+  const icon = sel => { const s = document.querySelector(sel + ' svg'); return s ? s.outerHTML : ''; };
+  const split = document.getElementById('dl-split');
+  split.innerHTML = (d.android > 0 ? '<span class="android">' + icon('.store.play') + '<b>' + fmt(d.android) + '</b> on Android</span>' : '')
+    + (d.ios > 0 ? '<span>' + icon('.store.apple') + '<b>' + fmt(d.ios) + '</b> on iPhone</span>' : '');
+  const steps = [10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000];
+  const goal = steps.find(n => n > d.total) || Math.ceil((d.total + 1) / 1e6) * 1e6;
+  const prev = steps.filter(n => n <= d.total).pop() || 0;
+  const pct = Math.max(4, Math.round((d.total - prev) / (goal - prev) * 100));
+  const bar = document.getElementById('dl-bar');
+  bar.setAttribute('aria-valuemax', goal); bar.setAttribute('aria-valuenow', d.total);
+  document.getElementById('dl-goal').textContent = 'Next milestone: ' + fmt(goal) + ' (' + fmt(goal - d.total) + ' to go)';
+  if (d.updated) document.getElementById('dl-fine').textContent =
+    'Updated daily from Google Play and the App Store. Last update ' + new Date(d.updated + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'long', day: 'numeric'}) + '.';
+
+  // Count up and fill the bar the first time the band scrolls into view.
+  const num = document.getElementById('dl-num');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const run = () => {
+    bar.firstElementChild.style.width = pct + '%';
+    if (still) { num.textContent = fmt(d.total); return; }
+    const t0 = performance.now(), dur = 1400;
+    const tick = t => { const k = Math.min(1, (t - t0) / dur); num.textContent = fmt(Math.round(d.total * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  };
+  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); run(); } }, {threshold: .4}).observe(band);
 }).catch(() => {});
 </script>
 </body>
